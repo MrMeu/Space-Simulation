@@ -25,4 +25,5 @@ Planete apply_accel_and_vitesse(Planete astre , float *accel);
 void update_planete (SDL_Renderer *renderer , Planete astre);
 void calc_accel (Planete astre1 , Planete astre2 , float distance , float* accel1 , float*accel2 );
 void draw_trajectory (SDL_Renderer *renderer ,Planete astre);
+void affiche_text(SDL_Renderer *renderer , Planete astre);
 #endif

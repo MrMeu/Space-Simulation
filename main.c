@@ -14,6 +14,7 @@ int main(int argc, char *argv[]){
 	    printf("TTF_Init: %s\n", TTF_GetError());
 	    SDL_Quit();
 	    return 1;}
+        
     /// Creation de la fenêtre nommée win    
     SDL_Window *win = SDL_CreateWindow("SPACE",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,1000,1000,SDL_WINDOW_SHOWN);
     /// Creation du renderer
@@ -56,7 +57,7 @@ int main(int argc, char *argv[]){
         update_planete(renderer,terre);
         update_planete(renderer,objetx);
         SDL_RenderPresent(renderer);
-        SDL_Delay(10);
+        //SDL_Delay(10);
     
     }
 

@@ -55,6 +55,7 @@ void update_planete (SDL_Renderer *renderer , Planete astre){
         draw_trajectory(renderer,astre);
         SDL_Color color = {astre.color[0],astre.color[1],astre.color[2],astre.color[3]} ; 
         DrawCircle(renderer,astre.coord[0],astre.coord[1],astre.radius,color);
+        affiche_text(renderer,astre);
 }
 
 void draw_trajectory (SDL_Renderer *renderer ,Planete astre){
@@ -71,4 +72,27 @@ void draw_trajectory (SDL_Renderer *renderer ,Planete astre){
         }
     }
 
+void affiche_text(SDL_Renderer *renderer , Planete astre){
+    char txt_buffer1[100] ; 
+    char txt_buffer2[100] ;
+    int a = round(sqrt((astre.radius*astre.radius)/2));
+    sprintf(txt_buffer1,"Coordonnees :(%d;%d)",astre.coord[0],astre.coord[1]) ; 
+    sprintf(txt_buffer2,"Vitesse :(%0.1f;%0.1f)",astre.vitesse[0],astre.vitesse[1]) ; 
+    TTF_Font *Bold = TTF_OpenFont("DejaVuSans-Bold.ttf" , 10) ;
+    SDL_Color color = {astre.color[0],astre.color[1],astre.color[2]}; 
+    SDL_Surface *txt_texte1 = TTF_RenderText_Solid(Bold,txt_buffer1,color); 
+    SDL_Surface *txt_texte2 = TTF_RenderText_Solid(Bold,txt_buffer2,color);
+    SDL_Texture* txt_texture1 = SDL_CreateTextureFromSurface(renderer, txt_texte1);
+    SDL_Texture* txt_texture2 = SDL_CreateTextureFromSurface(renderer, txt_texte2);
+    SDL_Rect txt_coord_rect1  = {astre.coord[0]+a,astre.coord[1]+a,150,20}; 
+    SDL_Rect txt_coord_rect2  = {astre.coord[0]+a,astre.coord[1]+20+a,150,20}; 
+    SDL_RenderCopy(renderer, txt_texture1, NULL, &txt_coord_rect1);
+    SDL_RenderCopy(renderer, txt_texture2, NULL, &txt_coord_rect2);
+    SDL_FreeSurface(txt_texte1);
+    SDL_FreeSurface(txt_texte2);
+    SDL_DestroyTexture(txt_texture1);
+    SDL_DestroyTexture(txt_texture2);
+
+
+}
 
