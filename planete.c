@@ -10,32 +10,6 @@ void DrawCircle(SDL_Renderer *renderer, int x, int y, int radius, SDL_Color colo
             {SDL_RenderDrawPoint(renderer, x + dx, y + dy); }
         }}}
 
-/*void calc_accel (Planete astre1 , Planete astre2 , float distance , float* accel1 , float*accel2 ){
-    float force ; 
-    float distance_ecran = sqrt((powf((astre1.coord[0]-astre2.coord[0]),2)+(powf((astre1.coord[1]-astre2.coord[1]),2)))) ; 
-    force = Const_G*((astre1.masse*astre2.masse)/(distance_ecran*1281*powf(10,3)));
-    /// Calcul alpha 
-    float y = abs(astre2.coord[1]-astre1.coord[1]) ; 
-    float alpha = asin(y/distance_ecran) ; 
-    // Calcul acceleration en fonction de x et y 
-    accel1[0] = ((((force/astre1.masse)*cos(alpha))*powf(10,-3))/1281); /// Pour l'instant 1281 car on prend comme ref la distance terre lune 
-    accel1[1] = ((((force/astre1.masse)*sin(alpha))*powf(10,-3))/1281);
-    if (astre1.coord[0]-astre2.coord[0] > 0){
-        accel1[0] = accel1[0]*-1 ; 
-    }
-    if (astre1.coord[1]-astre2.coord[1] > 0){
-        accel1[1] = accel1[1]*-1 ; 
-    }
-    accel2[0] = ((((force/astre2.masse)*cos(alpha))*powf(10,-3))/1281);
-    accel2[1] = ((((force/astre2.masse)*sin(alpha))*powf(10,-3))/1281);
-    if (astre2.coord[0]-astre1.coord[0] > 0){
-        accel2[0] = accel2[0]*-1 ; 
-    }
-    if (astre2.coord[1]-astre1.coord[1] > 0){
-        accel2[1] = accel2[1]*-1 ; 
-    } 
-}*/ // Calc_accel sans utiliser tab_planete
-
 Planete calc_accel (Planete astre , Planete *tab_planete , int * pt_nb_planete ){
     double force ;
     float distance_ecran ; 
@@ -84,11 +58,11 @@ Planete calc_accel (Planete astre , Planete *tab_planete , int * pt_nb_planete )
 
 
 void update_planete (SDL_Renderer *renderer , Planete astre){
-        //draw_trajectory(renderer,astre);
+        draw_trajectory(renderer,astre);
         SDL_Color color = {astre.color[0],astre.color[1],astre.color[2],astre.color[3]} ; 
         if (astre.coord[0] <= 1000 && astre.coord[1] <= 1000){
             DrawCircle(renderer,astre.coord[0],astre.coord[1],astre.radius,color);
-            ///affiche_text(renderer,astre);
+            affiche_text(renderer,astre);
         }
     }
 
