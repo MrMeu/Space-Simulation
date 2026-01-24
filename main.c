@@ -24,41 +24,26 @@ int main(int argc, char *argv[]){
     SDL_Color color = {255,255,255,100};
     int fin = 0;
     /// Definition memoire planetes 
-    Planete lune = {"Lune",{200,500},{0,0},{0,10},7.35*powf(10,22),{255,255,255,100},10,0};
-    Planete terre = {"Terre",{500,500},{0,0},{0,0},5.972*powf(10,24),{0,0,255,100},20,0};
-    Planete objetx = {"x",{800,500},{0,0},{0,5},6.64*powf(10,22),{255,0,0,100},10,0} ;
-    ///Definition acceleration planete
-    float accelT_L[2] = {0.0,0.0}; 
-    float accelL_T[2] = {0.0,0.0};
-    float accelX_L[2] = {0.0,0.0}; 
-    float accelX_T[2] = {0.0,0.0};
-    float accelL_X[2] = {0.0,0.0}; 
-    float accelT_X[2] = {0.0,0.0};
-    float *pt_accelT_L = accelT_L ; 
-    float *pt_accelL_T = accelL_T ; 
-    float *pt_accelX_L = accelX_L ; 
-    float *pt_accelX_T = accelX_T ; 
-    float *pt_accelL_X= accelL_X ; 
-    float *pt_accelT_X = accelT_X ; 
+    int nombre_planete = 0 ;  
+    int * pt_nb_planete = &nombre_planete ; 
+    Planete *tab_planete = malloc(10*sizeof(Planete)) ; 
+    Planete lune = init_planete("Lune",200,500,0,2.83,6.64*powf(10,22),255,255,255,10,pt_nb_planete, tab_planete);
+    Planete terre = init_planete("Terre",500,500,0,0,6.64*powf(10,24),0,0,255,20 ,pt_nb_planete, tab_planete);
+    //Planete objetx = init_planete("x",800,500,0,2,6.64*powf(10,22),255,0,0,10 ,pt_nb_planete, tab_planete) ;
+    //Planete objety = init_planete("y",400,700,4,-10,6.64*powf(10,22),255,255,0,10 ,pt_nb_planete, tab_planete) ;
 
+  
     while(fin != 1 ){
-        calc_accel(terre,lune,384400.0*powf(10,3),pt_accelT_L,pt_accelL_T);
-        calc_accel(terre,objetx,384400.0*powf(10,3),pt_accelT_X,pt_accelX_T);
-        calc_accel(lune,objetx,384400.0*powf(10,3),pt_accelL_X,pt_accelX_L);
-        lune = apply_accel_and_vitesse(lune,pt_accelL_T);
-        lune = apply_accel_and_vitesse(lune,pt_accelL_X);
-        terre = apply_accel_and_vitesse(terre,pt_accelT_L);
-        terre = apply_accel_and_vitesse(terre,pt_accelT_X);
-        objetx = apply_accel_and_vitesse(objetx,pt_accelX_L);
-        objetx = apply_accel_and_vitesse(objetx,pt_accelX_T);
+        for (int i =0 ; i<nombre_planete ; i++){
+            //affiche_caracteristique_planete(tab_planete[0]);
+            tab_planete[i] = calc_accel(tab_planete[i],tab_planete,pt_nb_planete);
+            update_planete(renderer,tab_planete[i]);
+        }
+        SDL_RenderPresent(renderer);
+        printf("Erreur : %s\n", SDL_GetError());
         SDL_SetRenderDrawColor(renderer,0,0,0,100);
         SDL_RenderClear(renderer);
-        update_planete(renderer,lune) ; 
-        update_planete(renderer,terre);
-        update_planete(renderer,objetx);
-        SDL_RenderPresent(renderer);
-        //SDL_Delay(10);
-    
+        //SDL_Delay(1000);
     }
 
 }
