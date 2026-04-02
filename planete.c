@@ -79,8 +79,6 @@ void draw_trajectory (SDL_Renderer *renderer ,Planete astre){
         }
     }
 
-
-
 void affiche_text(SDL_Renderer *renderer , Planete astre){
     char txt_buffer1[100] ; 
     char txt_buffer2[100] ;
@@ -129,7 +127,6 @@ Planete init_planete(char nom[20],int coord0,int coord1 , float vitesse0,float v
 }
 
 void affiche_caracteristique_planete (Planete  astre) {
-
     printf("Nom : %s\n",astre.nom) ;
     printf("Coordonnees : (%d,%d)\n Vitesse : (%f,%f)\n Acceleration :(%f,%f)\n", astre.coord[0],astre.coord[1],astre.vitesse[0],astre.vitesse[1],astre.accel[0],astre.accel[1]);
     printf("Masse :%f\n",astre.masse) ; 
