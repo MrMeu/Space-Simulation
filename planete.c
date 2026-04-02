@@ -1,5 +1,10 @@
 #include "planete.h"
 
+int scale = 1281 ; // Echelle au depart du programme , correspond a la distance terre lune sur 1000px (je crois)
+int screen_scale = 50 ;
+int offset_x = 0 ;
+int offset_y = 0 ;
+
 void DrawCircle(SDL_Renderer *renderer, int x, int y, int radius, SDL_Color color){
     SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
     for (int w = 0; w < radius * 2; w++){
@@ -21,15 +26,15 @@ Planete calc_accel (Planete astre , Planete *tab_planete , int * pt_nb_planete )
         ajout_accel[1] = 0 ;
         Planete astreI = tab_planete[i] ; 
         if (strcmp(astre.nom,astreI.nom) != 0){ 
-            distance_ecran = sqrt((powf((astreI.coord[0]-astre.coord[0]),2)+(powf((astreI.coord[1]-astre.coord[1]),2)))) ; 
-            force = round(Const_G*((astre.masse*astreI.masse)/(distance_ecran*1281*powf(10,3))));
+            distance_ecran = sqrt((powf((astreI.coord[0]-astre.coord[0]),2)+(powf((astreI.coord[1]-astre.coord[1]),2)))); 
+            force = round(Const_G*((astre.masse*astreI.masse)/(distance_ecran*scale*powf(10,3))));
             /// Calcul alpha 
             y = abs(astreI.coord[1]-astre.coord[1]) ; 
             alpha =  asin(y/distance_ecran) ; 
             
             // Calcul acceleration en fonction de x et y 
-            ajout_accel[0] = ((((force/astre.masse)*cos(alpha))*powf(10,-3))/1281); /// Pour l'instant 1281 car on prend comme ref la distance terre lune 
-            ajout_accel[1] = ((((force/astre.masse)*sin(alpha))*powf(10,-3))/1281);
+            ajout_accel[0] = ((((force/astre.masse)*cos(alpha))*powf(10,-3))/scale);  
+            ajout_accel[1] = ((((force/astre.masse)*sin(alpha))*powf(10,-3))/scale);
             if (astre.coord[0]-astreI.coord[0] > 0){
                 ajout_accel[0] = ajout_accel[0]*-1 ; 
             }
@@ -61,7 +66,7 @@ void update_planete (SDL_Renderer *renderer , Planete astre){
         draw_trajectory(renderer,astre);
         SDL_Color color = {astre.color[0],astre.color[1],astre.color[2],astre.color[3]} ; 
         if (astre.coord[0] <= 1000 && astre.coord[1] <= 1000){
-            DrawCircle(renderer,astre.coord[0],astre.coord[1],astre.radius,color);
+            DrawCircle(renderer,astre.coord[0]*screen_scale/100 + offset_x,astre.coord[1]*screen_scale/100 + offset_y,astre.radius*screen_scale/100,color);
             affiche_text(renderer,astre);
         }
     }
@@ -69,10 +74,10 @@ void update_planete (SDL_Renderer *renderer , Planete astre){
 void draw_trajectory (SDL_Renderer *renderer ,Planete astre){
     SDL_SetRenderDrawColor(renderer,astre.color[0],astre.color[1],astre.color[2],astre.color[3]);
     for (int i =0 ; i<500 ;i++){
-        if ( 0<astre.trajectoire[i][0]<1000 &&  0<astre.trajectoire[i][1]<1000 ){
+        if ( 0<astre.trajectoire[i][0]*screen_scale/100<1000 &&  0<astre.trajectoire[i][1]*screen_scale/100<1000 ){
             if (astre.trajectoire[i-1][0] != 0 && astre.trajectoire[i-1][1] != 0){
                 if (i != 0 && i != astre.indice_trajectoire){
-                    SDL_RenderDrawLine(renderer,astre.trajectoire[i][0],astre.trajectoire[i][1],astre.trajectoire[i-1][0],astre.trajectoire[i-1][1]);
+                    SDL_RenderDrawLine(renderer,astre.trajectoire[i][0]*screen_scale/100 + offset_x,astre.trajectoire[i][1]*screen_scale/100 + offset_y,astre.trajectoire[i-1][0]*screen_scale/100 + offset_x,astre.trajectoire[i-1][1]*screen_scale/100 + offset_y);
                 }
                 }
             }
@@ -91,8 +96,8 @@ void affiche_text(SDL_Renderer *renderer , Planete astre){
     SDL_Surface *txt_texte2 = TTF_RenderText_Solid(Bold,txt_buffer2,color);
     SDL_Texture* txt_texture1 = SDL_CreateTextureFromSurface(renderer, txt_texte1);
     SDL_Texture* txt_texture2 = SDL_CreateTextureFromSurface(renderer, txt_texte2);
-    SDL_Rect txt_coord_rect1  = {astre.coord[0]+a,astre.coord[1]+a,150,20}; 
-    SDL_Rect txt_coord_rect2  = {astre.coord[0]+a,astre.coord[1]+20+a,150,20}; 
+    SDL_Rect txt_coord_rect1  = {astre.coord[0]*screen_scale/100+a + offset_x,astre.coord[1]*screen_scale/100+a + offset_y,150,20}; 
+    SDL_Rect txt_coord_rect2  = {astre.coord[0]*screen_scale/100+a + offset_x,astre.coord[1]*screen_scale/100+20+a + offset_y,150,20}; 
     SDL_RenderCopy(renderer, txt_texture1, NULL, &txt_coord_rect1);
     SDL_RenderCopy(renderer, txt_texture2, NULL, &txt_coord_rect2);
     SDL_FreeSurface(txt_texte1);
@@ -130,4 +135,16 @@ void affiche_caracteristique_planete (Planete  astre) {
     printf("Nom : %s\n",astre.nom) ;
     printf("Coordonnees : (%d,%d)\n Vitesse : (%f,%f)\n Acceleration :(%f,%f)\n", astre.coord[0],astre.coord[1],astre.vitesse[0],astre.vitesse[1],astre.accel[0],astre.accel[1]);
     printf("Masse :%f\n",astre.masse) ; 
+}
+
+void calculating_scale(int modifier) {
+    if (screen_scale + (modifier*10) > 0 && screen_scale + (modifier*10 <100)){
+        screen_scale = screen_scale + (modifier*10) ; 
+        printf("The screen_scale is now :%d\n",screen_scale); 
+    } 
+}
+
+void calculation_offset(int pos_x , int pos_y){
+    offset_x = pos_x/2 ; 
+    offset_y = pos_y/2 ; 
 }

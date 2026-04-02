@@ -3,6 +3,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 #include "planete.h"
+#include "event.h"
 
 int main(int argc, char *argv[]){
     if(SDL_Init(SDL_INIT_VIDEO) < 0)  // initialisation de la SDL
@@ -29,20 +30,38 @@ int main(int argc, char *argv[]){
     Planete *tab_planete = malloc(10*sizeof(Planete)) ; 
     Planete lune = init_planete("Lune",200,500,05,15.83,6.64*powf(10,22),255,255,255,10,pt_nb_planete, tab_planete);
     Planete terre = init_planete("Terre",500,500,0,0,6.64*powf(10,24),0,0,255,20 ,pt_nb_planete, tab_planete);
-    //Planete objetx = init_planete("x",800,500,5,2,6.64*powf(10,22),255,0,0,10 ,pt_nb_planete, tab_planete) ;
-    //Planete objety = init_planete("y",400,700,4,-10,6.64*powf(10,22),255,255,0,10 ,pt_nb_planete, tab_planete) ;
+    Planete objetx = init_planete("x",800,500,5,2,6.64*powf(10,22),255,0,0,10 ,pt_nb_planete, tab_planete) ;
+    Planete objety = init_planete("y",400,700,4,-10,6.64*powf(10,22),255,255,0,10 ,pt_nb_planete, tab_planete) ;
     //Planete objetr = init_planete("r",100,100,-4,4,6.64*powf(10,23),155,255,123,10 ,pt_nb_planete, tab_planete) ;
     //Planete objett = init_planete("t",900,700,-40,-10,6.64*powf(10,21),255,123,123,10 ,pt_nb_planete, tab_planete) ;
     SDL_Event evt ; 
-    SDL_WaitEvent(&evt) ;
+    int mousewheel = 0;
+    mouse_pos Mouse_Pos ; 
+    //SDL_WaitEvent(&evt) ;
     while(fin != 1 ){
+        //printf("%d,%d,",Mouse_Pos.x,Mouse_Pos.y);
         for (int i =0 ; i<nombre_planete ; i++){
             //affiche_caracteristique_planete(tab_planete[0]);
             tab_planete[i] = calc_accel(tab_planete[i],tab_planete,pt_nb_planete);
             update_planete(renderer,tab_planete[i]);
         }
+
+        while (SDL_PollEvent(&evt)){
+            switch(evt.type){
+            case SDL_MOUSEWHEEL : 
+                mousewheel  = HandleMouseWheel (evt);
+                calculating_scale(mousewheel) ; 
+                break ; 
+            case SDL_MOUSEBUTTONDOWN : 
+                if (evt.button.button == SDL_BUTTON_LEFT ) {
+                    Mouse_Pos =  HandleMouseClick() ; 
+                    calculation_offset(Mouse_Pos.x,Mouse_Pos.y) ; 
+                }
+                break ;
+            }
+        } 
         SDL_RenderPresent(renderer);
-        printf("Erreur : %s\n", SDL_GetError());
+        //printf("Erreur : %s\n", SDL_GetError());
         SDL_SetRenderDrawColor(renderer,0,0,0,100);
         SDL_RenderClear(renderer);
         //SDL_Delay(1000);

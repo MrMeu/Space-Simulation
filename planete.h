@@ -31,4 +31,6 @@ void draw_trajectory (SDL_Renderer *renderer ,Planete astre);
 void affiche_text(SDL_Renderer *renderer , Planete astre);
 Planete init_planete(char nom[20],int coord0,int coord1 , float vitesse0,float vitesse1 , float masse ,int color0,int color1 , int color2 ,int radius ,int *nb_planete , Planete *tab_planete);
 void affiche_caracteristique_planete (Planete  astre) ; 
+void calculating_scale(int modifier);
+void calculation_offset(int pos_x,int pos_y);
 #endif
