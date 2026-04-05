@@ -1,7 +1,6 @@
 #include "event.h"
 
 int HandleMouseWheel (SDL_MouseWheelEvent event){
-    
     printf("La souris a scrolle de : %d\n",event.y) ; 
     return event.y ; 
         }

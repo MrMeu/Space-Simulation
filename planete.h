@@ -18,6 +18,11 @@ struct planete {
     int radius ; 
     int indice_trajectoire ;
     double accel[2] ; 
+    SDL_Rect HitBox ; 
+    SDL_bool camera_focus ; 
+    char txt_buffer1[1000] ; 
+    char txt_buffer2[100] ; 
+    int a ; 
 }; 
 
 typedef struct planete Planete ; 
@@ -33,4 +38,7 @@ Planete init_planete(char nom[20],int coord0,int coord1 , float vitesse0,float v
 void affiche_caracteristique_planete (Planete  astre) ; 
 void calculating_scale(int modifier);
 void calculation_offset(int pos_x,int pos_y);
+Planete mouse_click_on_planete (int mouse_pos_x , int mouse_pos_y , Planete astre);
+void camera_focus_calculation(Planete astre );
+
 #endif
