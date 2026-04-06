@@ -28,49 +28,82 @@ int main(int argc, char *argv[]){
     int nombre_planete = 0 ;  
     int * pt_nb_planete = &nombre_planete ; 
     Planete *tab_planete = malloc(10*sizeof(Planete)) ; 
-    Planete lune = init_planete("Lune",200,500,05,15.83,6.64*powf(10,22),255,255,255,10,pt_nb_planete, tab_planete);
+    Planete lune = init_planete("Lune",200,500,05,15.83,6.64*powf(10,23),255,255,255,10,pt_nb_planete, tab_planete);
     Planete terre = init_planete("Terre",500,500,0,0,6.64*powf(10,24),0,0,255,20 ,pt_nb_planete, tab_planete);
-    Planete objetx = init_planete("x",800,500,5,2,6.64*powf(10,22),255,0,0,10 ,pt_nb_planete, tab_planete) ;
-    Planete objety = init_planete("y",400,700,4,-10,6.64*powf(10,22),255,255,0,10 ,pt_nb_planete, tab_planete) ;
-    Planete objetr = init_planete("r",100,100,-4,4,6.64*powf(10,23),155,255,123,10 ,pt_nb_planete, tab_planete) ;
-    Planete objett = init_planete("t",900,700,-40,-10,6.64*powf(10,21),255,123,123,10 ,pt_nb_planete, tab_planete) ;
+    Planete objetx = init_planete("x",800,500,5,20,6.64*powf(10,22),255,0,0,10 ,pt_nb_planete, tab_planete) ;
+    //Planete objety = init_planete("y",400,700,-4,20,5.64*powf(10,24),255,255,0,10 ,pt_nb_planete, tab_planete) ;
+    //Planete objetr = init_planete("r",100,100,-4,4,7.64*powf(10,23),155,255,123,10 ,pt_nb_planete, tab_planete) ;
+    //Planete objett = init_planete("t",900,700,-40,-10,4.64*powf(10,23),255,123,123,10 ,pt_nb_planete, tab_planete) ;
     SDL_Event evt ; 
     int mousewheel = 0;
     mouse_pos Mouse_Pos ; 
+    SDL_bool is_paused = SDL_FALSE ; 
     //SDL_WaitEvent(&evt) ;
     while(fin != 1 ){
-        
+        //SDL_Delay(100) ;
+        //printf("New frame\n") ;
         //printf("%d,%d,",Mouse_Pos.x,Mouse_Pos.y);
         while (SDL_PollEvent(&evt)){
             switch(evt.type){
+
+            case SDL_QUIT : 
+                printf("QUIT");
+                SDL_Quit() ; 
+                exit(EXIT_SUCCESS);
+                break ;
+
             case SDL_MOUSEWHEEL : 
                 mousewheel  = HandleMouseWheel (evt);
                 calculating_scale(mousewheel) ; 
                 break ; 
 
-            case SDL_MOUSEBUTTONDOWN : 
+            case SDL_MOUSEBUTTONDOWN :
+
                 if (evt.button.button == SDL_BUTTON_LEFT ) {
+                    printf("BUTTON LEFT\n");
                     Mouse_Pos =  HandleMouseClick() ; 
                     for (int i =0 ; i<nombre_planete ; i++){
                         tab_planete[i] = mouse_click_on_planete(Mouse_Pos.x,Mouse_Pos.y,tab_planete[i]);
                         }
                         break ; 
                     }
-                    //calculation_offset(Mouse_Pos.x,Mouse_Pos.y) ; 
+            case SDL_KEYDOWN :
+                switch (evt.key.keysym.scancode)
+                {
+                case SDL_SCANCODE_P:
+                    printf("P\n");
+                    if (is_paused == SDL_FALSE){
+                        is_paused = SDL_TRUE ; 
+                    }
+                    else {
+                        is_paused = SDL_FALSE ;
+                    }
+                    break;
+                }
+        
 
-            case SDL_QUIT : 
+            /*case SDL_QUIT : 
+                printf("QUIT");
                 SDL_Quit() ; 
                 exit(EXIT_SUCCESS);
-                break ; 
+                break ; */
             default : 
                 break ; 
             }
         } 
         for (int i =0 ; i<nombre_planete ; i++){
+            //affiche_caracteristique_planete(tab_planete[i]);
             //affiche_caracteristique_planete(tab_planete[0]);
-            tab_planete[i] = calc_accel(tab_planete[i],tab_planete,pt_nb_planete);
+            if (is_paused == SDL_FALSE){
+                tab_planete[i] = calc_accel(tab_planete[i],tab_planete,pt_nb_planete);
+            }
             if (tab_planete[i].camera_focus == SDL_TRUE){
                             camera_focus_calculation(tab_planete[i]) ; 
+            }
+            for (int k =0 ; k<nombre_planete ; k++){
+                if (i != k){
+                    tab_planete[i] = check_collisions(tab_planete[i],tab_planete[k]);
+                }
             }
             update_planete(renderer,tab_planete[i]);
         }

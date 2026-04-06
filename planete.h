@@ -20,6 +20,7 @@ struct planete {
     double accel[2] ; 
     SDL_Rect HitBox ; 
     SDL_bool camera_focus ; 
+    SDL_bool is_destroyed ; 
     char txt_buffer1[1000] ; 
     char txt_buffer2[100] ; 
     int a ; 
@@ -40,5 +41,6 @@ void calculating_scale(int modifier);
 void calculation_offset(int pos_x,int pos_y);
 Planete mouse_click_on_planete (int mouse_pos_x , int mouse_pos_y , Planete astre);
 void camera_focus_calculation(Planete astre );
+Planete check_collisions( Planete astreA , Planete astreB) ; 
 
 #endif
