@@ -78,7 +78,7 @@ void update_planete (SDL_Renderer *renderer , Planete astre){
     }
 
 void draw_trajectory (SDL_Renderer *renderer ,Planete astre){
-    SDL_SetRenderDrawColor(renderer,astre.color[0],astre.color[1],astre.color[2],astre.color[3]);
+    SDL_SetRenderDrawColor(renderer,astre.color[0],astre.color[1],astre.color[2],128);
     for (int i =1 ; i<500 ;i++){
             if (astre.trajectoire[i-1][0] != 0 && astre.trajectoire[i-1][1] != 0 && astre.is_destroyed == SDL_FALSE){
                 if (i != 0 && i != astre.indice_trajectoire){
@@ -124,7 +124,7 @@ Planete init_planete(char nom[20],int coord0,int coord1 , float vitesse0,float v
     astre.color[0] = color0 ;
     astre.color[1] =  color1; 
     astre.color [2 ]= color2 ;
-    astre.color[3] =  100 ; 
+    astre.color[3] =  255 ; 
     astre.indice_trajectoire = 0 ;
     astre.HitBox.h  = radius*screen_scale/100 ; 
     astre.HitBox.w = radius*screen_scale/100 ;

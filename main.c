@@ -23,6 +23,7 @@ int main(int argc, char *argv[]){
     /// Creation d'une police d'ecriture 
     TTF_Font* font = TTF_OpenFont("DejaVuSans-Bold.ttf",12);
     SDL_Color color = {255,255,255,100};
+    SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
     int fin = 0;
     /// Definition memoire planetes 
     int nombre_planete = 0 ;  
@@ -32,7 +33,7 @@ int main(int argc, char *argv[]){
     Planete terre = init_planete("Terre",500,500,0,0,6.64*powf(10,24),0,0,255,20 ,pt_nb_planete, tab_planete);
     Planete objetx = init_planete("x",800,500,5,20,6.64*powf(10,22),255,0,0,10 ,pt_nb_planete, tab_planete) ;
     //Planete objety = init_planete("y",400,700,-4,20,5.64*powf(10,24),255,255,0,10 ,pt_nb_planete, tab_planete) ;
-    //Planete objetr = init_planete("r",100,100,-4,4,7.64*powf(10,23),155,255,123,10 ,pt_nb_planete, tab_planete) ;
+    Planete objetr = init_planete("r",100,100,-4,4,7.64*powf(10,22),155,255,123,10 ,pt_nb_planete, tab_planete) ;
     //Planete objett = init_planete("t",900,700,-40,-10,4.64*powf(10,23),255,123,123,10 ,pt_nb_planete, tab_planete) ;
     SDL_Event evt ; 
     int mousewheel = 0;
